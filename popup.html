@@ -3,21 +3,50 @@
 <meta charset="utf-8">
 <title>TRM oficial</title>
 <style>
-  :root { color-scheme: light dark; }
-  body { width: 250px; margin: 0; padding: 16px; box-sizing: border-box; font: 13px/1.4 "Segoe UI", system-ui, sans-serif; }
-  #nombre { font-weight: 600; }
-  #valor { font-size: 30px; font-weight: 600; line-height: 1.3; font-variant-numeric: tabular-nums; }
-  #siguiente { margin-top: 8px; font-weight: 600; }
-  #aviso { margin: 10px 0 0; padding: 8px 10px; border-radius: 6px; background: #FEF3C7; color: #78350F; }
-  .botones { display: flex; gap: 8px; margin-top: 14px; }
-  button { flex: 1; padding: 7px; font: inherit; cursor: pointer; }
+  :root { color-scheme: light dark; --fondo: #FFF; --tinta: #0A0A0A; --suave: #4A4A4A; --alerta: #A63C00; --sube: #17752F; --baja: #C0202B; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fondo: #121212; --tinta: #FFF; --suave: #C4C4C4; --alerta: #FFB27A; --sube: #5FD07E; --baja: #FF8A8A; }
+  }
+  /* Bahnschrift viene con Windows y es de la familia DIN, la de las señales de tráfico. */
+  body {
+    width: 256px; margin: 0; padding: 14px 16px 8px; box-sizing: border-box;
+    background: var(--fondo); color: var(--suave);
+    font: 400 13px/1.3 Bahnschrift, "Segoe UI", system-ui, sans-serif;
+  }
+  [hidden] { display: none !important; }
+  .fila { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  /* popup.js ajusta el tamaño para llenar el ancho. */
+  #valor {
+    width: max-content; margin: 8px 0 10px; color: var(--tinta);
+    font-size: 60px; font-weight: 600; font-stretch: 85%; line-height: 1; white-space: nowrap;
+  }
+  #valor small { font-size: .55em; }
+  /* La cifra solo toma color cuando no es de hoy o no hay datos. */
+  [data-estado="aviso"] :is(#valor, #aviso) { color: var(--alerta); }
+  #proximo { color: var(--tinta); font-size: 20px; font-weight: 600; line-height: 1.1; }
+  #flecha { width: 14px; height: 14px; margin-right: 5px; color: var(--sube); }
+  #flecha.baja { color: var(--baja); transform: rotate(180deg); }
+  #aviso { margin: 0; }
+  .botones { margin-top: 6px; }
+  /* El margen negativo alinea el texto del botón con el borde del contenido. */
+  button {
+    min-height: 32px; margin: 0 -8px; padding: 0 8px; border: 0; border-radius: 4px;
+    background: none; color: var(--tinta); font: inherit; cursor: pointer;
+  }
+  button:hover:enabled { text-decoration: underline; text-underline-offset: 3px; }
+  button:focus-visible { outline: 2px solid var(--tinta); }
+  button:disabled { color: var(--suave); opacity: .6; cursor: default; }
 </style>
-<div id="nombre">TRM oficial</div>
-<div id="valor">…</div>
-<div id="fecha"></div>
-<div id="siguiente" hidden></div>
+<div class="fila"><span>TRM oficial</span><span id="fecha"></span></div>
+<div id="valor" role="status">…</div>
+<div id="siguiente" class="fila" hidden>
+  <span id="desde"></span>
+  <span>
+    <svg id="flecha" role="img" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 13V2M2 7l5-5 5 5"/></svg><strong id="proximo"></strong>
+  </span>
+</div>
 <p id="aviso" hidden></p>
-<div class="botones">
+<div class="fila botones">
   <button id="copiar" disabled>Copiar</button>
   <button id="actualizar">Actualizar</button>
 </div>
