@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "TRM oficial del día",
+  "version": "1.1.0",
+  "description": "Muestra la TRM oficial (USD a COP) del día en la barra de Chrome.",
+  "minimum_chrome_version": "110",
+  "permissions": ["alarms", "storage"],
+  "host_permissions": [
+    "https://www.datos.gov.co/*",
+    "https://www.superfinanciera.gov.co/*"
+  ],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": { "default_popup": "popup.html", "default_title": "TRM oficial" },
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" }
+}
